@@ -150,7 +150,21 @@ dd {text-align:right;font-weight:800;color:var(--ink);line-height:1.4}
 .faq {grid-template-columns:.75fr 1.4fr}
 .faq .link {margin-top:22px}
 .faq summary {font-size:clamp(18px,1.35vw,21px)}
-.points dd {flex-shrink:0}
+.score-example {background:var(--paper);border-left:3px solid var(--red);padding:14px 18px}
+.score-example strong {color:var(--ink)}
+.points {width:100%;border-collapse:collapse;font-size:clamp(14px,1.1vw,16px);line-height:1.55}
+.points th,.points td {text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.points thead th {background:var(--ink);color:#fff;font-weight:750}
+.points thead th:last-child,.points td:not([colspan]) {width:5.2em;text-align:right;font-variant-numeric:tabular-nums}
+.points th[scope="rowgroup"] {background:var(--warm);color:var(--ink);font-weight:800}
+.points th[scope="row"] {font-weight:500;overflow-wrap:anywhere}
+.points td:not([colspan]) {color:var(--ink);font-size:1.12em;font-weight:800}
+.points .points-note {font-size:.95em;line-height:1.5;color:#465b70;padding-block:12px 16px}
+@media (max-width:480px) {
+  .points th,.points td {padding:10px 8px}
+  .points thead th:last-child,.points td:not([colspan]) {width:4.5em}
+  .score-example {padding:12px}
+}
 .contact-grid {padding-block:clamp(48px,5vw,86px);grid-template-columns:1fr 1fr}
 .contact-grid p {color:#d8e2eb;margin:24px 0 18px;font-size:18px}
 .contact-grid .phone {font-size:clamp(21px,1.8vw,28px)}
