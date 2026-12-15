@@ -329,3 +329,17 @@ dd {text-align:right;font-weight:800;color:var(--ink);line-height:1.4}
   :root {scroll-behavior:auto}
   *,*::before,*::after {transition:none!important}
 }
+
+.survey {display:flex;align-items:center;justify-content:space-between;gap:40px;padding:24px clamp(24px,3.5vw,56px);background:var(--warm);border-radius:15px;margin-top:24px;scroll-margin-top:24px}
+.survey h3 {font-size:clamp(23px,2.1vw,32px)}
+.survey p {max-width:38em}
+.survey .button {margin-top:22px;min-height:48px}
+.survey-code {display:block;text-align:center;flex:none;font-weight:700;font-size:14px}
+.survey-code img {display:block;margin:0 auto 6px;image-rendering:pixelated}
+.survey-code svg {width:15px}
+.survey .primary:hover svg {transform:translate(1px,-1px)}
+@media(max-width:760px) {
+  .survey {padding:24px 20px;flex-direction:column;align-items:flex-start;gap:18px}
+  .survey .button {padding-inline:20px}
+  .survey-code img {display:none}
+}
