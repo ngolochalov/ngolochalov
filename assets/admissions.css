@@ -66,7 +66,9 @@ em {color:var(--red);font-style:normal;letter-spacing:-.025em}
 .primary {background:var(--red);border-color:var(--red);color:white}
 .primary svg {transition:transform .2s;stroke-width:2.25}
 .poster {position:absolute;inset:0 0 0 43.5%;clip-path:polygon(25% 0,100% 0,100% 100%,0 100%);background:var(--warm)}
-.poster img {width:100%;height:100%;object-fit:cover;object-position:49% 53%;display:block}
+/* The requested crop runs from the sky above the sign to the entrance steps. */
+.poster {overflow:hidden}
+.poster img {position:absolute;display:block;height:176%;width:auto;top:-23.5%;left:59%;transform:translateX(-64%)}
 .facts,footer {background:var(--ink);color:#fffaf1}
 .facts ul {display:flex;align-items:center;justify-content:space-between;list-style:none;padding:clamp(32px,2.9vw,46px) 0}
 .facts li {display:flex;align-items:center;gap:clamp(14px,1.25vw,24px);position:relative}
@@ -129,16 +131,23 @@ dd {text-align:right;font-weight:800;color:var(--ink);line-height:1.4}
 .program-info {display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:0 45px 26px var(--indent)}
 .source {margin-top:24px}
 .program-info p {color:var(--text);margin-bottom:5px}
+.study {border-bottom:1px solid var(--line)}
+.study .lead {max-width:49em}
+.rates {margin-top:5px}
+.rates>div {gap:8px}
+.rates dd {font-size:clamp(15px,1.18vw,18px);white-space:nowrap}
 .study-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,4vw,75px);margin-top:46px}
 .study-grid svg {color:var(--red);width:38px;height:38px;stroke-width:1.55;margin-bottom:22px}
 .study p {color:var(--text);margin-top:16px}
 .target {margin-top:48px;background:var(--ink);color:var(--paper);padding:clamp(30px,3.5vw,56px);border-radius:15px;display:grid;align-items:start;grid-template-columns:1fr .95fr;gap:7%}
-.target p {color:#e2ebf5}
+.target p,.target .answer {color:#e2ebf5}
+.target .answer li::marker {color:#ff8268}
+.target .answer li+li {margin-top:10px}
 .target details {border-color:#ffffff4d}
 .target summary {font-size:clamp(17px,1.3vw,20px)}
 .target .toggle,.target details[open] .toggle {color:#ff8268}
 .target .answer {padding-right:0}
-.faq {border-top:1px solid var(--line);grid-template-columns:.75fr 1.4fr}
+.faq {grid-template-columns:.75fr 1.4fr}
 .faq .link {margin-top:22px}
 .faq summary {font-size:clamp(18px,1.35vw,21px)}
 .points dd {flex-shrink:0}
@@ -165,7 +174,6 @@ dd {text-align:right;font-weight:800;color:var(--ink);line-height:1.4}
 }
 @media (min-width:1700px) {
   .poster {left:calc(50% - 115px)}
-  .poster img {object-position:center 42%}
 }
 @media (min-width:1920px) {
   .poster {width:1050px;left:calc(50% - 126px);right:auto;clip-path:polygon(25% 0,100% 0,100% 100%,0 100%)}
@@ -204,10 +212,9 @@ dd {text-align:right;font-weight:800;color:var(--ink);line-height:1.4}
   .intro p {font-size:16px;max-width:42vw}
   h1 {font-size:6.65vw;margin:21px 0}
   .actions {gap:10px;margin-top:27px}
-  .button {gap:10px;min-height:48px;padding:10px 15px;font-size:14px}
+  .button {gap:8px;min-height:48px;padding:10px 11px;font-size:14px}
   .hero .wrap {min-height:0}
   .poster {left:46%}
-  .poster img {object-position:44% center}
   .facts span {font-size:12px}
   .facts b {font-size:38px}
   .facts li {gap:10px}
@@ -222,6 +229,7 @@ dd {text-align:right;font-weight:800;color:var(--ink);line-height:1.4}
   .catalog summary {grid-template-columns:73px 1fr 106px 26px}
   .program-info {padding-left:73px}
   .study-grid {gap:25px}
+  .rates>div {flex-wrap:wrap;gap:3px}
   .study p {font-size:15px}
   .target {gap:28px;padding:28px;grid-template-columns:1fr 1fr}
   .faq {gap:20px;grid-template-columns:1fr 1.7fr}
@@ -246,8 +254,8 @@ dd {text-align:right;font-weight:800;color:var(--ink);line-height:1.4}
   .intro p {max-width:30em;font-size:clamp(16px,3.8vw,18px)}
   .actions {gap:12px;margin-top:24px}
   .button {min-height:49px;gap:12px;font-size:15px;padding-inline:18px}
-  .poster {position:relative;clip-path:none;inset:auto;aspect-ratio:1.5;background:var(--paper)}
-  .poster img {object-position:center 44%;mask-image:linear-gradient(to bottom,transparent,#000 3.5%)}
+  .poster {position:relative;clip-path:none;inset:auto;aspect-ratio:1008 / 388;background:var(--paper)}
+  .poster img {inset:0;transform:none;width:100%;height:100%;object-fit:cover;object-position:center 31%;mask-image:linear-gradient(to bottom,transparent,#000 3.5%)}
   .facts ul {display:grid;grid-template-columns:1fr 1fr;gap:26px 8%;padding:30px 0}
   .facts li,.facts li+li {padding:0;align-items:flex-start;flex-direction:column;gap:8px}
   .facts b {font-size:clamp(37px,7vw,46px)}
