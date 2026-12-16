@@ -17,10 +17,10 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
+matchMedia('(max-width: 1099px)').addEventListener('change', () => setMenu(false));
 
 // Keep both calendars and all departments available without scripting.
-function wireSelection(selector, update) {
+function wireSelection(selector, update, initial) {
   const group = document.querySelector(selector);
   const buttons = [...group.querySelectorAll('button')];
   function choose(active) {
@@ -31,7 +31,7 @@ function wireSelection(selector, update) {
   }
   for (const button of buttons) button.addEventListener('click', () => choose(button));
   group.hidden = false;
-  choose(buttons[0]);
+  choose(initial || buttons[0]);
 }
 
 const calendars = ['budget', 'paid'].map(id => document.getElementById(id));
@@ -49,13 +49,64 @@ wireSelection('.filters', active => {
   }
 });
 
-function revealSection() {
-  const section = document.getElementById(location.hash.slice(1));
-  if (section instanceof HTMLDetailsElement) section.open = true;
+const planButtons = [...document.querySelectorAll('[data-plan]')];
+const answers = [...document.querySelectorAll('#plan-answer article')];
+const initialPlan = new URLSearchParams(location.search).get('plan');
+wireSelection('.plans-list', active => {
+  const index = planButtons.indexOf(active);
+  answers.forEach((card, i) => {card.hidden = i !== index;});
+}, planButtons.find(button => button.dataset.plan === initialPlan) || planButtons[1]);
+
+// The PDF, slide deck and earlier site all link directly to individual sections.
+function revealSection(hash) {
+  const section = document.getElementById(hash.slice(1));
+  if (!section) return;
+  let target = section;
   if (calendars.includes(section)) {
-    document.querySelector(`.switch [aria-controls="${section.id}"]`).click();
-    document.getElementById('dates').scrollIntoView();
+    document.querySelector('.switch [aria-controls="' + section.id + '"]').click();
+    target = document.getElementById('dates');
+  }
+  if (section.id === 'scores') target = document.getElementById('achievements');
+  if (section.id === 'admission') target = document.getElementById('apply');
+  if (target instanceof HTMLDetailsElement) target.open = true;
+  if (target !== section || target instanceof HTMLDetailsElement) target.scrollIntoView();
+}
+window.addEventListener('hashchange', () => revealSection(location.hash));
+document.addEventListener('click', event => {
+  const jump = event.target.closest('a[href^="#"]');
+  if (jump && jump.hash === location.hash) revealSection(jump.hash);
+});
+revealSection(location.hash);
+
+const dialog = document.querySelector('dialog');
+if (dialog.showModal) {
+  for (const link of document.querySelectorAll('.qr')) {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      dialog.showModal();
+    });
+  }
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+const links = [...nav.querySelectorAll('a')];
+const destinations = links.map(link => document.getElementById(link.hash.slice(1)));
+let active = -1;
+function markCurrent() {
+  let index = 0;
+  const marker = Math.min(220, window.innerHeight * 0.3);
+  destinations.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= marker) index = i;
+  });
+  if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 4) index = links.length - 1;
+  if (index !== active) {
+    if (active >= 0) links[active].removeAttribute('aria-current');
+    links[index].setAttribute('aria-current', 'location');
+    active = index;
   }
 }
-window.addEventListener('hashchange', revealSection);
-revealSection();
+window.addEventListener('scroll', markCurrent, {passive:true});
+window.addEventListener('resize', markCurrent);
+markCurrent();
