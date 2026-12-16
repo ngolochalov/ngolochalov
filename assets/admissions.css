@@ -112,6 +112,10 @@ nav a[aria-current] {color:var(--red)}
 .full,.qr,#plan-answer .over {display:none}
 .offer {display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 .offer .subhead {text-wrap:pretty;font-size:clamp(1.5rem,2.8vw,2.3rem)}
+/* Все варианты задают высоту одной ячейки, виден только выбранный. */
+#plan-answer {display:grid}
+#plan-answer > article {grid-area:1 / 1}
+#plan-answer > article[hidden] {display:block!important;visibility:hidden}
 .survey-first {border-top:1px solid var(--glass);padding-top:19px;display:grid;gap:16px;align-items:center}
 .survey-first p {font-size:max(15px,.88em);margin:9px 0 16px}
 .survey-first .btn {width:100%;margin:0}
